@@ -1,9 +1,9 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Razor9.Models;
 
 namespace Razor9.Pages;
-
 public class IndexModel : PageModel
 {
     private readonly ILogger<IndexModel> _logger;
