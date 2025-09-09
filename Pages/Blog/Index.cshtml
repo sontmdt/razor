@@ -1,0 +1,72 @@
+@page
+@model Razor9.Pages_Blog.IndexModel
+
+@{
+    ViewData["Title"] = "Danh sach bai viet ";
+    int i = 1;
+}
+
+
+@{
+    var pagingModel = new Razor9.Helpers.PagingModel()
+            {
+                currentPage = Model.currentPage,
+                countPage = Model.countPage,
+        generateUrl = (int? p) => @Url.Page("/Blog/Index", new { p = p })
+            };
+}
+
+<partial name="_PagingXTL" model="@pagingModel"/>
+
+<h1>Danh sach bai viet</h1>
+<form method="GET" asp-page="./Index">
+    <label>Tim kiem</label>
+    <input name="SearchString" value=""/>
+    <button type="Submit">Tim</button>
+</form>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Tao moi</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                STT
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Article[0].Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Article[0].Created)
+            </th>
+            @* <th>
+                @Html.DisplayNameFor(model => model.Article[0].Content)
+            </th> *@
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Article) {
+        <tr>
+            <td>
+                @(i++)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Created)
+            </td>
+            @* <td>
+                @Html.DisplayFor(modelItem => item.Content)
+            </td> *@
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Chinh sua</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Xem</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Xoa</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
