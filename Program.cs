@@ -55,7 +55,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 {
     options.LoginPath = "/Login";
     options.LogoutPath = "/Logout";
-    options.AccessDeniedPath = "/khongductruycap.html";
+    options.AccessDeniedPath = "/khongduoctruycap.html";
 });
 builder.Services.AddAuthentication()
     .AddGoogle(options =>
@@ -76,6 +76,7 @@ builder.Services.AddAuthentication()
     //.AddMicrosoftAccount()
     ;
 
+builder.Services.AddSingleton<IdentityErrorDescriber, AddIdentityErrorDescriber>();
 
 builder.Services.AddRazorPages();
 
