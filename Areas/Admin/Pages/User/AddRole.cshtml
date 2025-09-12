@@ -1,0 +1,84 @@
+﻿@page "/admin/assign-user-role/{id}"
+@model AddRoleModel
+@{
+    ViewData["Title"] = "Thêm role";
+}
+
+<h3>Thiết lập role cho thành viên: @Model.user.UserName</h3>
+<partial name="_StatusMessage" for="StatusMessage" />
+
+<div class="row">
+    <div class="col-md-6">
+        <form id="set-password-form" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <div class="form-group">
+                <label asp-for="RoleNames"></label>
+                @Html.ListBoxFor(m => m.RoleNames, @Model.allRoles, new {
+                id = "id-select-roles"
+                                })
+                <span asp-validation-for="RoleNames" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Cập nhật</button>
+            <a class="btn btn-secondary" asp-page="./Index">Danh sách thành viên</a>
+        </form>
+        <hr />
+        <p>Các claim của user có được từ role:</p>
+        @if (Model.claimsInRole.Count > 0)
+        {
+            <ul>
+                @foreach (var claim in Model.claimsInRole)
+                {
+                    <li>@claim.ClaimType: @claim.ClaimValue</li>
+                }
+            </ul>
+        }
+        <hr />
+        <p>Các claim riêng:
+            <a asp-page="./EditUserRoleClaim" asp-page-handler="AddClaim" asp-route-userid="@Model.user.Id">+Thêm Claim riêng</a>
+        </p>
+        @if (Model.claimsInUserClaim.Count > 0)
+        {
+            <ul>
+                @foreach (var claim in Model.claimsInUserClaim)
+                {
+                    <li>
+                        <a asp-page="./EditUserRoleClaim" asp-page-handler="EditClaim" asp-route-claimid="@claim.Id">@claim.ClaimType: @claim.ClaimValue</a>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="~/lib/multiple-select/multiple-select.min.css" />
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/multiple-select/multiple-select.min.js"></script>
+
+    <script>
+        $(function () {
+            $("#id-select-roles").multipleSelect({
+                selectAll: false,
+                keepOpen: false,
+                isOpen: false
+            });
+        });
+    </script>
+
+    <style>
+        #id-select-roles, .ms-parent {
+            width: 100% !important;
+            max-width: 100%;
+        }
+        .ms-choice {
+            border-radius: 0.375rem;
+            min-height: 38px;
+            display: flex;
+            align-items: center;
+        }
+    </style>
+
+    <partial name="_ValidationScriptsPartial" />
+}
