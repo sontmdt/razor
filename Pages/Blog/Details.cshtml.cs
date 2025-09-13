@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +10,7 @@ using Razor9.Models;
 
 namespace Razor9.Pages_Blog
 {
+    [Authorize(Policy = "InGenZ")]
     public class DetailsModel : PageModel
     {
         private readonly Razor9.Models.MyBlogContext _context;

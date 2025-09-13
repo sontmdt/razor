@@ -1,7 +1,9 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 using Razor9.Models;
+using Razor9.Sercurity.Requirements;
 using Razor9.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -87,9 +89,22 @@ builder.Services.AddAuthorization(options =>
         //policyBuilder.RequireRole("Editor");
         policyBuilder.RequireClaim("canedit", "user");
     });
+    options.AddPolicy("InGenZ", policyBuilder =>
+    {
+        policyBuilder.RequireAuthenticatedUser();
+        policyBuilder.Requirements.Add(new GenZRequirement());
+    });
+    options.AddPolicy("ShowAdminMenu", policyBuilder =>
+    {
+        policyBuilder.RequireRole("Admin");
+    });
+    options.AddPolicy("CanUpdateArticle", policyBuilder =>
+    {
+        policyBuilder.Requirements.Add(new ArticleUpdateRequirement());
+    });
 
-}); 
-
+});
+builder.Services.AddTransient<IAuthorizationHandler, AppAuthorizationHandler>();
 
 builder.Services.AddRazorPages();
 

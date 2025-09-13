@@ -1,7 +1,8 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -12,11 +13,13 @@ namespace Razor9.Pages_Blog
 {
     public class EditModel : PageModel
     {
-        private readonly Razor9.Models.MyBlogContext _context;
+        private readonly MyBlogContext _context;
+        private readonly IAuthorizationService _authorizationService;
 
-        public EditModel(Razor9.Models.MyBlogContext context)
+        public EditModel(MyBlogContext context, IAuthorizationService authorizationService)
         {
             _context = context;
+            _authorizationService = authorizationService;
         }
 
         [BindProperty]
@@ -51,7 +54,9 @@ namespace Razor9.Pages_Blog
 
             try
             {
-                await _context.SaveChangesAsync();
+                var canUpdate = await _authorizationService.AuthorizeAsync(this.User, Article,"CanUpdateArticle");
+                if (canUpdate.Succeeded) await _context.SaveChangesAsync();
+                else return Content("Không được quyền cập nhật");
             }
             catch (DbUpdateConcurrencyException)
             {
